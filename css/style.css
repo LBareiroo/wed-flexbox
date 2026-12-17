@@ -1,0 +1,349 @@
+body {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #06080f;
+    /* Base oscura profunda */
+    color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Capa de luz vibrante que cambia de color y respira */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Se mantiene detrás de todo tu contenido */
+    pointer-events: none;
+    /* Evita bloquear clics en botones o enlaces */
+
+    /* Degradados vibrantes iniciales */
+    background-image:
+        radial-gradient(circle at 20% 30%, #00f2fe 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, #ff007f 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #7000ff 0%, transparent 60%);
+
+    /* Animación constante de cambio de tono y opacidad sutil */
+    animation: flujoVivido 12s infinite alternate ease-in-out;
+}
+
+@keyframes flujoVivido {
+    0% {
+        opacity: 0.08;
+        /* Casi nulo, muy sutil */
+        filter: hue-rotate(0deg);
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.16;
+        /* Punto medio visible y vibrante */
+        filter: hue-rotate(180deg);
+        /* Cambia los colores al opuesto en el círculo cromático */
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 0.10;
+        filter: hue-rotate(360deg);
+        /* Completa todo el espectro de colores */
+        transform: scale(1);
+    }
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+.image {
+    width: 50px;
+    height: 50px;
+}
+
+/* Utilitaria*/
+.container {
+    width: 80%;
+    max-width: 1280px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Header*/
+.bg-header {
+    background-image: url('../assets/img/jasper-national-park-alberta-canada-winter-glacier-3840x2160-4561_2560x1600.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 18.75em;
+}
+
+
+.bg-navbar {
+    background-color: rgba(0, 0, 0, 0.671);
+    padding: 1.5em 0;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.navbar-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    font-size: 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 1em;
+}
+
+.navbar-brand img {
+    width: 2em;
+    height: 2em;
+}
+
+.navbar-nav {
+    background-color: rgba(0, 0, 0, 0.726);
+    padding: 1em;
+    border-radius: 1.2em;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.3em;
+    text-decoration: none;
+    color: white;
+    font-size: 0.8em;
+}
+
+.nav-link:hover {
+    background-color: white;
+    color: black;
+    border-radius: 0.5em;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.5em;
+    margin: 0 0.1em;
+    border-radius: 1em;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    /* Sube el botón 3 píxeles */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    /* Agrega una sombra suave */
+    opacity: 0.9;
+    /* Lo aclara ligeramente */
+}
+
+.btn-danger {
+    color: white;
+    background-color: #092328;
+}
+
+/* Main*/
+.main {
+    margin-top: -2em;
+    background-color: rgba(0, 0, 0, 0.671);
+    padding: 0.3em;
+    border-radius: 1em;
+}
+
+.main-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* CARD */
+.card {
+    background-color: #06080f;
+    color: white;
+    overflow: hidden;
+    border-radius: 0.5em;
+    margin: 1em;
+    border: 0.5px solid;
+    border-color: #070F2B;
+
+}
+
+.card:hover {
+    border-color: #7000ff;
+    box-shadow:
+        0 0 0.5px #fff,
+        0 0 2px rgba(78, 14, 151, 0.829);
+}
+
+.card-img {
+    width: 100%;
+}
+
+.card-body {
+    padding: 1em;
+    transition: all 0.3s ease;
+}
+
+.card-body h5 {
+    font-size: 1.5rem;
+    margin: 1em 0;
+    font-weight: 700;
+}
+
+.card-body p {
+    font-weight: 400;
+}
+
+.card-body:hover {
+    background-color: #101527;
+    /* Gris más oscuro */
+    color: #fffcf2;
+    /* Texto color crema */
+    transform: translateY(-4px);
+    /* Sube ligeramente */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/*Nosostros*/
+.nosotros {
+    background-color: #1C2541;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1em;
+    margin: 1em;
+    border-radius: 1em;
+    border: 2px solid;
+    border-color: #070F2B;
+    overflow: hidden;
+}
+
+.nosotros-col-img {
+    background-image: url(../assets/img/Firefly_Resize.jpg);
+    height: 21.875em;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    order: 2;
+    display: block;
+}
+
+
+
+.nosotros-col-text {
+    order: 1;
+}
+
+@media (min-width:576px) {
+    .nosotros-col-img {
+        height: 31.25em;
+    }
+}
+
+
+.nosotros-body {
+    padding: 1em;
+    text-align: center;
+    color: white;
+}
+
+.nosotros-body h2 {
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.nosotros-body p {
+    font-weight: 200;
+}
+
+@media (min-width:768px) {
+    .nosotros {
+        flex-direction: row;
+    }
+
+    .nosotros-col-img {
+        order: 1;
+        flex: 1 1 0;
+    }
+
+    .nosotros-col-text {
+        order: 2;
+        flex: 1 1 0;
+    }
+}
+
+/*Footer*/
+
+.bg-footer {
+    background-color: #000000;
+}
+
+.bg-footer p {
+    margin: 0;
+    padding: 1em 0;
+    text-align: center;
+}
+
+@media (min-width:768px) {
+    .navbar {
+        flex-direction: row;
+        align-content: center;
+        justify-content: center;
+        gap: 100px;
+    }
+
+
+    .navbar-brand {
+        flex-direction: row;
+        margin-bottom: 0;
+    }
+
+    .navbar-brand img {
+        margin-right: 1em;
+    }
+
+    .navbar-nav {
+        padding-left: 2em;
+        padding-right: 2em;
+    }
+
+    .nav-link {
+        margin-left: 1em;
+        margin-right: 1em;
+    }
+
+    .tienda {
+        display: flex;
+        gap: 0.5em;
+
+    }
+
+
+}
